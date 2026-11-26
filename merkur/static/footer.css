@@ -1,0 +1,21 @@
+/* About strip (chosen 2026-11-15, option B): one slim glass line at the bottom of every page. */
+.fb{position:relative;z-index:2;display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin:24px clamp(20px,2.6vw,48px) 24px clamp(16px,1.4vw,28px);padding:14px 22px;font-size:13px;color:var(--quiet);
+  border-radius:22px;border:1px solid rgba(255,255,255,.12);
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025));-webkit-backdrop-filter:blur(30px) saturate(170%);backdrop-filter:blur(30px) saturate(170%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 24px 60px rgba(0,0,0,.45)}
+.fb>img{width:30px;height:30px}
+.fb-name b{display:block;font:400 16px var(--display);letter-spacing:.2em;color:var(--ink)}
+.fb-name span{font-size:12px}
+.fb-sep{width:1px;align-self:stretch;background:rgba(255,255,255,.1)}
+.fb-turb{width:26px;height:34px;flex:none;fill:none;stroke:rgba(255,255,255,.55);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.fb-turb .blades{transform-origin:13px 10px;animation:fb-spin 9s linear infinite}
+@keyframes fb-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.fb-turb .blades{animation:none}}
+.fb-orig{font-size:12.5px;line-height:1.4}
+.fb-mono{font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;font-size:10.5px}
+.fb-coord{color:var(--red)}
+.fb-right{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.fb-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04)}
+.fb-dot{width:7px;height:7px;border-radius:50%;background:#3dd68c;box-shadow:0 0 10px #3dd68c}
+@media (max-width:720px){.fb{margin:16px 16px 110px;gap:14px 18px}.fb-sep{display:none}.fb-right{margin-left:0}}
+@media (max-height:500px) and (orientation:landscape) and (max-width:1000px){.fb{margin:16px 20px 24px}}

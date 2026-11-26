@@ -1,0 +1,61 @@
+/* HUD layer (chosen 2026-11-15), loaded after glass.css.
+   From 3 design examples: techno headings + [ BRACKET ] mono labels, a schematic frame, a glossy stats bar and a phone dock.
+   Fonts are bundled in static/fonts (SIL Open Font License), so nothing is fetched online. */
+@font-face{font-family:MkDisplay;src:url(/static/fonts/ChakraPetch-SemiBold.ttf) format("truetype");font-display:swap;unicode-range:U+0000-20AB,U+20AD-FFFF}
+@font-face{font-family:MkMono;src:url(/static/fonts/IBMPlexMono-Regular.ttf) format("truetype");font-display:swap}
+:root{--hud-line:rgba(255,255,255,.07);--hud-mark:rgba(255,255,255,.45);--display:MkDisplay,system-ui,sans-serif;--mono:MkMono,ui-monospace,Menlo,monospace}
+
+/* ---- fonts ---- */
+h1,.brand,.st-num{font-family:var(--display);font-weight:400!important;letter-spacing:.03em}
+.brand{letter-spacing:.18em!important}
+h2,.hm-date,.stats dt,.st-lbl,.dock a span,.menu a,.dd-btn,.tag{font-family:var(--mono)!important}
+h2{text-transform:uppercase;letter-spacing:.12em;font-size:11px!important;font-weight:400!important}
+.hm-tile h2::before,.card>h2::before{content:"[ ";color:var(--hud-mark)}
+.hm-tile h2::after,.card>h2::after{content:" ]";color:var(--hud-mark)}
+.menu a,.dd-btn{font-size:12px!important;text-transform:uppercase;letter-spacing:.1em}
+.hm-date{letter-spacing:.14em!important;font-weight:400!important}
+
+/* ---- schematic frame: lines inset from the edges, + marks where they cross, a faint reticle, small labels ---- */
+.hud{position:fixed;inset:0;pointer-events:none;z-index:0}
+.hud i{position:absolute;background:var(--hud-line)}
+.hud .ht{left:0;right:0;top:70px;height:1px}.hud .hb{left:0;right:0;bottom:40px;height:1px}
+.hud .vl{top:0;bottom:0;left:36px;width:1px}.hud .vr{top:0;bottom:0;right:36px;width:1px}
+.hud b{position:absolute;width:13px;height:13px}
+.hud b::before,.hud b::after{content:"";position:absolute;background:var(--hud-mark)}
+.hud b::before{left:6px;top:0;width:1px;height:13px}.hud b::after{top:6px;left:0;height:1px;width:13px}
+.hud .c1{left:30px;top:64px}.hud .c2{right:30px;top:64px}.hud .c3{left:30px;bottom:34px}.hud .c4{right:30px;bottom:34px}
+.hud .ret{position:absolute;right:86px;bottom:90px;width:120px;height:120px;border:1px solid var(--hud-line);border-radius:50%}
+.hud .ret::before{content:"";position:absolute;inset:34px;border:1px solid rgba(255,255,255,.12);border-radius:50%}
+.hud .ret::after{content:"";position:absolute;left:50%;top:-14px;bottom:-14px;width:1px;background:linear-gradient(var(--hud-mark) 0 14px,transparent 14px calc(100% - 14px),var(--hud-mark) calc(100% - 14px))}
+.hud span{position:absolute;font:10px var(--mono);letter-spacing:.14em;color:rgba(255,255,255,.28);text-transform:uppercase}
+.hud .lb{left:48px;bottom:48px}.hud .lt{right:48px;top:78px}
+main,.topbar{position:relative;z-index:1}
+
+/* ---- glossy stats bar (Home) ---- */
+.statbar{display:grid;grid-template-columns:repeat(4,1fr);border-radius:22px;padding:20px 8px;
+  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03))!important;
+  -webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);
+  border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.04),0 20px 50px rgba(0,0,0,.45)}
+.statbar a{display:flex;align-items:center;gap:16px;padding:0 24px;text-decoration:none;border-left:1px solid rgba(255,255,255,.09);min-width:0}
+.statbar a:first-child{border-left:0}
+.st-ico{flex:none;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--red);display:grid;place-items:center;color:var(--red);box-shadow:0 0 18px rgba(229,72,77,.18)}
+.st-ico svg,.dock svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.st-num{font-size:26px;line-height:1.1;color:var(--ink);white-space:nowrap}
+.st-lbl{font-size:11px;color:var(--quiet);text-transform:uppercase;letter-spacing:.1em;margin-top:3px}
+
+/* ---- phone: stats bar 2x2 and a floating glass dock ---- */
+.dock{display:none}
+@media (max-width:720px){
+  .statbar{grid-template-columns:1fr 1fr;row-gap:18px;padding:16px 4px}
+  .statbar a{padding:0 12px;gap:10px}.statbar a:nth-child(3){border-left:0}
+  .st-ico{width:36px;height:36px}.st-num{font-size:19px}
+  .hud .vl,.hud .vr,.hud .ret,.hud span,.hud .c3,.hud .c4,.hud .hb{display:none}
+  .dock{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:20;height:64px;border-radius:32px;align-items:center;padding:0;
+    background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.05));-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);
+    border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 14px 40px rgba(0,0,0,.55)}
+  .dock a,.dock button{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:var(--quiet);background:none!important;border:0;box-shadow:none!important;padding:0;min-height:0;width:auto;font:inherit}
+  .dock .on{color:var(--ink)}.dock .on svg{color:var(--red)}
+  .dock svg{width:22px;height:22px}
+  .dock span{font-size:9px;letter-spacing:.08em;text-transform:uppercase;font-family:var(--mono)}
+  main{padding-bottom:110px!important}
+}

@@ -1,0 +1,66 @@
+/* Left sidebar (chosen 2026-11-15), replaces the top dropdown menu. Desktop: floating glass panel, the ‹ button collapses it to icons (remembered per device). Phone: slides in from More / the menu button. */
+@media (min-width:721px){
+  .topbar{display:none!important}
+  body{padding-left:var(--sbw)}
+  body{--sbw:268px}
+  body.sb-mini{--sbw:100px}
+  body.sb-auto{--sbw:100px}
+  .hud .vl{left:calc(var(--sbw) - 8px)}.hud .c1,.hud .c3{left:calc(var(--sbw) - 14px)}.hud .lb{left:calc(var(--sbw) + 6px)}
+  .hud .ht{top:28px}.hud .c1,.hud .c2{top:22px}.hud .lt{top:36px}
+}
+.side{position:fixed;z-index:30;left:14px;top:14px;bottom:14px;width:calc(var(--sbw) - 28px);display:flex;flex-direction:column;gap:6px;padding:16px 12px;border-radius:24px;
+  background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.03));-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);
+  border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 20px 50px rgba(0,0,0,.45);transition:width .2s}
+.side svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sb-brand{display:flex;align-items:center;gap:12px;padding:4px 8px 12px;font:400 17px var(--display);letter-spacing:.18em;color:var(--ink);text-decoration:none}
+.sb-brand img{width:30px;height:30px;flex:none}
+.sb-tog{position:absolute;right:-13px;top:26px;width:26px;height:26px;border-radius:50%;padding:0;display:grid;place-items:center;min-height:0;
+  background:#1d1d20!important;border:1px solid rgba(255,255,255,.16)!important;color:var(--quiet);box-shadow:none!important;cursor:pointer}
+.sb-tog svg{width:14px;height:14px}
+.sb-search{display:flex;align-items:center;gap:10px;margin:0 2px 8px;padding:9px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.18);color:var(--quiet);font:13px var(--mono);letter-spacing:.04em}
+.sb-search input{all:unset;flex:1;min-width:0;color:var(--ink)}
+.sb-scroll{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:2px;margin:0 -4px;padding:0 4px;scrollbar-width:none}
+.sb-grp{font:10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.35);padding:14px 12px 6px;white-space:nowrap}
+.sb-grp::before{content:"[ "}.sb-grp::after{content:" ]"}
+.side a.sb-i{display:flex;align-items:center;gap:13px;padding:9px 12px;border-radius:12px;color:var(--quiet);text-decoration:none;font-size:15px;white-space:nowrap;position:relative}
+.side a.sb-i:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+.side a.sb-i.on{color:var(--ink);background:linear-gradient(90deg,rgba(229,72,77,.20),rgba(229,72,77,.05));box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.side a.sb-i.on svg{color:var(--red)}
+.side a.sb-i.on::before{content:"";position:absolute;left:-12px;top:9px;bottom:9px;width:3px;border-radius:2px;background:var(--red)}
+.sb-badge{margin-left:auto;font:11px var(--mono);color:var(--ink);background:rgba(255,255,255,.1);border-radius:9px;padding:1px 7px}
+.sb-badge.red{background:var(--red);color:#fff}
+.sb-bottom{border-top:1px solid rgba(255,255,255,.09);padding-top:8px;display:flex;flex-direction:column;gap:2px}
+.sb-user{display:flex;align-items:center;gap:11px;padding:10px 8px 2px}
+.sb-ava{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;font:400 14px var(--display);color:#fff;background:linear-gradient(135deg,#e5484d,#7a1d21);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.sb-who{min-width:0;flex:1}.sb-who b{display:block;font-size:14px;color:var(--ink)}.sb-who small{font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--quiet)}
+.sb-out{color:var(--red);display:grid;place-items:center;padding:6px}
+/* collapsed: icons only */
+:is(body.sb-mini,body.sb-auto) .side{padding:16px 10px;align-items:stretch}
+:is(body.sb-mini,body.sb-auto) .sb-brand span,:is(body.sb-mini,body.sb-auto) .side a.sb-i span,:is(body.sb-mini,body.sb-auto) .sb-badge,:is(body.sb-mini,body.sb-auto) .sb-who,:is(body.sb-mini,body.sb-auto) .sb-search input,:is(body.sb-mini,body.sb-auto) .sb-search kbd{display:none}
+:is(body.sb-mini,body.sb-auto) .sb-brand{justify-content:center;padding:4px 0 12px}
+:is(body.sb-mini,body.sb-auto) .side a.sb-i,:is(body.sb-mini,body.sb-auto) .sb-search{justify-content:center;padding:10px 0}
+:is(body.sb-mini,body.sb-auto) .sb-grp{font-size:0;padding:8px 0;margin:0 14px;border-top:1px solid rgba(255,255,255,.08)}
+:is(body.sb-mini,body.sb-auto) .sb-grp::before,:is(body.sb-mini,body.sb-auto) .sb-grp::after{content:none}
+:is(body.sb-mini,body.sb-auto) .sb-user{justify-content:center;flex-direction:column;gap:8px}
+:is(body.sb-mini,body.sb-auto) .sb-tog svg{transform:rotate(180deg)}
+.sb-dot{position:absolute;top:7px;right:calc(50% - 16px);width:7px;height:7px;border-radius:50%;background:var(--red);display:none}
+:is(body.sb-mini,body.sb-auto) .sb-dot{display:block}
+kbd{font:10px var(--mono);color:var(--quiet);border:1px solid rgba(255,255,255,.15);border-radius:5px;padding:1px 5px}
+/* phone: hidden, opens as a drawer from the dock's More button */
+@media (max-width:720px){
+  .side{left:0;top:0;bottom:0;width:84vw;max-width:320px;border-radius:0 24px 24px 0;transform:translateX(-105%);transition:transform .25s;background:rgba(20,20,22,.82)}
+  body.menu-open .side{transform:none}
+  body.menu-open .menu{display:none!important}
+  .sb-tog{display:none}
+  .sb-scrim{position:fixed;inset:0;z-index:25;background:rgba(0,0,0,.45);display:none}
+  body.menu-open .sb-scrim{display:block}
+}
+.sb-search input{background:none!important;border:0!important;padding:0!important;box-shadow:none!important;font:13px var(--mono)!important;width:auto!important}
+.side a.sb-i{padding:8px 12px}
+.sb-grp{padding:12px 12px 5px}
+.sb-bottom form{margin:0;display:contents}
+.sb-out{background:none!important;border:0!important;box-shadow:none!important;width:auto;min-height:0;cursor:pointer}
+@media (max-width:720px){.topbar{justify-content:space-between}.topbar .menu{display:none!important}}
+
+/* narrow windows (721-1099 px): the sidebar folds to icons by itself, the ‹ button is hidden */
+body.sb-auto .sb-tog{display:none}

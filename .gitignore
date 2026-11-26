@@ -1,0 +1,9 @@
+# data stays local, never in git
+data/
+__pycache__/
+*.pyc
+.DS_Store
+*.bak*
+
+# demo database, rebuilt by demo.command
+demo-data/

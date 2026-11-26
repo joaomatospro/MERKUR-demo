@@ -1,0 +1,78 @@
+/* Layout fixes (2026-11-15): everything lines up with the sidebar and stays inside the schematic frame.
+   Loaded last, after sidebar.css. */
+
+/* 1. Content starts right next to the sidebar instead of floating centred on wide screens */
+@media (min-width:721px){
+  main{max-width:none;margin:0;padding:34px 48px 56px 28px}
+  /* 2. the frame sits in the margins, never across a card */
+  .hud .ht{top:14px}.hud .c1,.hud .c2{top:8px}.hud .lt{top:22px}
+  .hud .vr{right:22px}.hud .c2,.hud .c4{right:16px}.hud .lt{right:34px}
+  .hud .vl{left:calc(var(--sbw) - 1px)}.hud .c1,.hud .c3{left:calc(var(--sbw) - 7px)}
+  .hud .hb{bottom:14px}.hud .c3,.hud .c4{bottom:8px}.hud .lb{bottom:22px;left:calc(var(--sbw) + 14px)}
+  .hud .ret{right:60px;bottom:64px}
+}
+
+/* 3. To Do and Groceries use the whole width instead of a 760px strip on the left */
+@media (min-width:1100px){
+  .narrow{max-width:none}
+  .narrow ul.checklist{columns:2;column-gap:36px}
+  .narrow ul.checklist li{break-inside:avoid}
+  .narrow .cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));align-items:start}
+}
+/* forms that live alone in .narrow (new/edit project) keep a readable width */
+.narrow>form,.narrow>section:only-child{max-width:760px}
+
+/* 4. every section label looks the same: small mono capitals in [ brackets ] */
+.card h2,.ag-lbl,.proj-group>h2{font-family:var(--mono)!important;text-transform:uppercase;letter-spacing:.12em;font-size:11px!important;font-weight:400!important;color:var(--quiet)}
+.card h2::before,.proj-group>h2::before{content:"[ ";color:var(--hud-mark)}
+.card h2::after,.proj-group>h2::after{content:" ]";color:var(--hud-mark)}
+.narrow .cat-grid ul.checklist{columns:1}
+/* short pages: the footer stays at the bottom of the screen instead of halfway up */
+@media (min-width:721px){main{min-height:calc(100vh - 150px)}}
+/* stats bar: 2 x 2 when there is not enough room for 4 across (numbers ran into the next icon) */
+@media (min-width:721px) and (max-width:1480px){
+  .statbar{grid-template-columns:1fr 1fr;row-gap:18px}
+  .statbar a:nth-child(3){border-left:0}
+}
+
+/* ---- auto-scale to the window / device (2026-11-15, made more compact the same day) ---- */
+/* sizes follow the window smoothly, but stay at normal desktop-app sizes (not "large print") */
+body{font-size:15px}
+h1{font-size:clamp(22px,.9rem + .6vw,28px)!important}
+.hm-hello h1{font-size:clamp(24px,1rem + .8vw,32px)!important}
+.hm-big,.hero .big{font-size:clamp(28px,1.1rem + 1vw,38px)!important}
+.hm-num{font-size:clamp(26px,1rem + .9vw,34px)!important}
+.st-num{font-size:clamp(17px,.75rem + .45vw,22px)!important}
+.st-ico{width:40px!important;height:40px!important}
+.statbar{padding:16px 6px!important}
+.card,.hm-tile{padding:16px!important}
+.side a.sb-i{font-size:14px;padding:7px 12px}
+@media (min-width:721px){main{gap:12px;padding:clamp(18px,1.6vw,32px) clamp(20px,2.6vw,48px) 48px clamp(16px,1.4vw,28px)}}
+/* only very large 1x screens (a 4K monitor without Retina scaling) get drawn bigger */
+@media (min-width:3200px){html{zoom:1.25}}
+/* Display size, chosen per device on the Account page */
+html[data-size="s"]{zoom:.9}html[data-size="l"]{zoom:1.1}
+@media (min-width:3200px){html[data-size="s"]{zoom:1.1}html[data-size="l"]{zoom:1.4}}
+/* phone held sideways (short and wide): menu stays a drawer + dock, like portrait */
+.sb-scrim{position:fixed;inset:0;z-index:25;background:rgba(0,0,0,.45);display:none}
+@media (max-height:500px) and (orientation:landscape) and (max-width:1000px){
+  body{padding-left:0!important}
+  .topbar{display:flex!important;justify-content:space-between;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+  .burger{display:block!important;width:44px;height:40px;padding:0;background:none!important;border:1px solid var(--line);border-radius:10px;position:relative;box-shadow:none!important}
+  .burger span,.burger span::before,.burger span::after{position:absolute;left:12px;width:18px;height:2px;background:var(--ink);border-radius:1px;content:""}
+  .burger span{top:19px}.burger span::before{top:-6px;left:0}.burger span::after{top:6px;left:0}
+  main{padding-left:max(20px,env(safe-area-inset-left))!important;padding-right:max(20px,env(safe-area-inset-right))!important}
+  .side{left:0;top:0;bottom:0;width:300px;border-radius:0 24px 24px 0;transform:translateX(-105%);transition:transform .25s}
+  body.menu-open .side{transform:none}
+  body.menu-open .sb-scrim{display:block}
+  .sb-tog{display:none}
+  .hud{display:none}
+  .side{overflow-y:auto}.sb-scroll{flex:none;overflow:visible}
+}
+/* mouse/trackpad devices: normal desktop-sized buttons and fields (phones/iPads keep big touch targets) */
+@media (pointer:fine){
+  input:not([type=checkbox]):not([type=range]):not([type=file]),select{min-height:36px;padding:7px 11px;font-size:14px}
+  button{min-height:38px;font-size:14px;border-radius:10px}
+  textarea{font-size:14px}
+  table.tracker input,table.tracker select{min-height:34px;font-size:14px}
+}
